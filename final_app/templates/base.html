@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}LittleBooky{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='main.js') }}"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="{{ url_for('index') }}" class="brand">
+          <span class="brand-mark">LB</span>
+          <span class="brand-text">LittleBooky <em>Premium</em></span>
+        </a>
+        <nav class="nav">
+          <a href="{{ url_for('index') }}">Home</a>
+          {% if current_user %}
+            <a href="{{ url_for('create_story') }}">Create Book</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('logout') }}" class="nav-btn nav-btn-muted">Logout</a>
+          {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}" class="nav-btn">Get Started</a>
+          {% endif %}
+        </nav>
+      </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <section class="flash-stack container">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </section>
+      {% endif %}
+    {% endwith %}
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer clean-footer">
+      <div class="container footer-grid clean-footer-grid">
+        <div class="brand footer-brand">
+          <span class="brand-mark">LB</span>
+          <span class="brand-text">LittleBooky <em>Premium</em></span>
+        </div>
+        <div class="footer-links footer-links-inline">
+          <a href="{{ url_for('index') }}">Home</a>
+          <a href="{{ url_for('create_story') if current_user else url_for('register') }}">Create</a>
+          <a href="{{ url_for('dashboard') if current_user else url_for('login') }}">Dashboard</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

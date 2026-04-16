@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="section premium-dashboard-section">
+  <div class="container">
+    <div class="dashboard-hero premium-dashboard-hero">
+      <div>
+        <span class="eyebrow">Premium Library</span>
+        <h1>Your storybooks</h1>
+        <p class="lead">A clean and elegant space for every book you create.</p>
+      </div>
+      <a href="{{ url_for('create_story') }}" class="btn btn-primary">Create New Book</a>
+    </div>
+
+    <div class="dashboard-stat-grid">
+      <article class="dashboard-stat-card">
+        <span>Total books</span>
+        <strong>{{ dashboard_stats.book_count }}</strong>
+      </article>
+      <article class="dashboard-stat-card">
+        <span>Total pages</span>
+        <strong>{{ dashboard_stats.page_total }}</strong>
+      </article>
+      <article class="dashboard-stat-card">
+        <span>Orders</span>
+        <strong>{{ dashboard_stats.order_count }}</strong>
+      </article>
+    </div>
+
+    {% if books %}
+      <div class="premium-library-grid">
+        {% for book in books %}
+          <article class="library-book-card">
+            <div class="library-book-cover">
+              {% if book.cover_image %}
+                <img src="{{ url_for('static', filename=book.cover_image) }}" alt="{{ book.cover_title }}">
+              {% else %}
+                <div class="library-book-cover-fallback">{{ book.child_name[:1] }}</div>
+              {% endif %}
+            </div>
+            <div class="library-book-meta">
+              <span class="small-badge">{{ book.theme }}</span>
+              <h3>{{ book.cover_title }}</h3>
+              <p>{{ book.child_name }} · {{ book.page_count }} pages</p>
+            </div>
+            <div class="card-actions library-book-actions">
+              <a href="{{ url_for('book_detail', book_id=book['id']) }}" class="btn btn-primary">Open Book</a>
+              <a href="{{ url_for('checkout', book_id=book['id']) }}" class="btn btn-secondary">Order</a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-card premium-empty-card">
+        <h3>No books yet</h3>
+        <p>Create your first premium storybook to start your collection.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

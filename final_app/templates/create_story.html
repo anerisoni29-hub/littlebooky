@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Create Story{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container section-head center-head compact-head">
+    <span class="eyebrow">Create storybook</span>
+    <h1>Create a personalized storybook</h1>
+    <p class="lead narrow-copy">Upload one clear child photo, choose the story length, and generate a richer storybook with a smoother plot and a more elegant reading experience.</p>
+  </div>
+
+  <div class="container create-grid create-grid-single">
+    <div class="panel form-panel clean-form-panel">
+      <form method="post" enctype="multipart/form-data" class="form-grid">
+        <div class="form-row two-col">
+          <label>Child name
+            <input type="text" name="child_name" placeholder="CHILD NAME" required>
+          </label>
+          <label>Parent / Guardian name
+            <input type="text" name="parent_name" placeholder="PARENT/GUARDIAN NAME" required>
+          </label>
+        </div>
+
+        <div class="form-row two-col">
+          <label>Relationship
+            <select name="relationship" required>
+              <option value="">Choose one</option>
+              <option>Mother</option>
+              <option>Father</option>
+              <option>Grandmother</option>
+              <option>Grandfather</option>
+              <option>Aunt</option>
+              <option>Uncle</option>
+              <option>Guardian</option>
+            </select>
+          </label>
+          <label>Theme
+            <select name="theme" required>
+              <option value="">Choose one</option>
+              {% for theme in theme_catalog %}
+                <option value="{{ theme.value }}">{{ theme.title }}</option>
+              {% endfor %}
+            </select>
+          </label>
+        </div>
+
+
+
+        <div class="form-row two-col">
+          <label>Book length
+            <select name="page_count" id="pageCountSelect" required>
+              {% for n in range(6, 21) %}
+                <option value="{{ n }}" {% if n == 10 %}selected{% endif %}>{{ n }} pages</option>
+              {% endfor %}
+            </select>
+          </label>
+          <div class="live-price-card" id="livePriceCard">
+            <span class="eyebrow">Live price</span>
+            <strong id="livePriceValue">₹639</strong>
+            <p id="livePriceNote">10 pages selected · price updates automatically.</p>
+          </div>
+          <label>Story mood
+            <select name="story_mood">
+              <option value="magical" selected>Magical</option>
+              <option value="adventurous">Adventurous</option>
+              <option value="gentle">Gentle</option>
+              <option value="funny">Funny</option>
+            </select>
+            <small class="field-note">Currently the app uses theme + page count to shape the story.</small>
+          </label>
+        </div>
+
+        <label>Dedication message
+          <textarea name="dedication" rows="5" placeholder="Add a short loving message..."></textarea>
+        </label>
+
+        <label>Upload child photo
+          <input id="photoInput" type="file" name="photos" accept="image/*" multiple required>
+          <small class="field-note">Best result: upload one clear front-facing photo.</small>
+        </label>
+
+        <div id="previewGrid" class="upload-preview premium-preview"></div>
+
+        <button class="btn btn-primary" type="submit">Generate Premium Storybook</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

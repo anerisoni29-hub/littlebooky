@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<section class="auth-section">
+  <div class="auth-card">
+    <span class="eyebrow">Welcome back</span>
+    <h1>Login</h1>
+    <p>Open your dashboard and continue building polished personalized books.</p>
+    <form method="post" class="form-grid">
+      <label>Email
+        <input type="email" name="email" required>
+      </label>
+      <label>Password
+        <input type="password" name="password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Login</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

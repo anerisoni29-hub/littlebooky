@@ -1,0 +1,35 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='1600' viewBox='0 0 1200 1600'>
+  <defs>
+    <linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'>
+      <stop offset='0%' stop-color='#253464'/>
+      <stop offset='100%' stop-color='#6d84d9'/>
+    </linearGradient>
+    <linearGradient id='paper' x1='0' y1='0' x2='1' y2='1'>
+      <stop offset='0%' stop-color='#f8f9ff'/>
+      <stop offset='100%' stop-color='#ffffff'/>
+    </linearGradient>
+    <filter id='shadow' x='-20%' y='-20%' width='140%' height='140%'>
+      <feDropShadow dx='0' dy='26' stdDeviation='28' flood-color='#0f1223' flood-opacity='0.18'/>
+    </filter>
+  </defs>
+  <rect width='1200' height='1600' fill='url(#bg)'/>
+  <circle cx='160' cy='180' r='120' fill='#ffffff' opacity='0.05'/>
+  <circle cx='1030' cy='1320' r='150' fill='#ffffff' opacity='0.06'/>
+  <rect x='82' y='82' width='1036' height='1436' rx='52' fill='url(#paper)' filter='url(#shadow)'/>
+  <rect x='142' y='142' width='916' height='1022' rx='36' fill='#ffffff' opacity='0.2'/>
+  <rect x='142' y='142' width='916' height='1022' rx='36' fill='url(#bg)'/>
+  
+  <circle cx='895' cy='255' r='112' fill='#fff1a6' opacity='0.95'/>
+  <path d='M100 1010 C210 930, 330 955, 445 1010 S670 1080, 780 1025 S1000 945, 1100 1000 L1100 1360 L100 1360 Z' fill='#32457b'/>
+  <circle cx='250' cy='220' r='4' fill='#ffffff'/><circle cx='340' cy='300' r='5' fill='#ffffff'/><circle cx='980' cy='410' r='5' fill='#ffffff'/>
+  <circle cx='390' cy='650' r='56' fill='#ffd9bf'/><rect x='330' y='710' width='122' height='172' rx='52' fill='#b5c5ff'/>
+  <rect x='610' y='820' width='250' height='120' rx='36' fill='#f8f9ff' opacity='0.96'/>
+  <rect x='650' y='775' width='172' height='85' rx='28' fill='#d4e2ff' opacity='0.92'/>
+  <path d='M470 720 C560 665, 635 665, 715 720' fill='none' stroke='#fff1a6' stroke-width='16' stroke-linecap='round'/>
+
+  <rect x='142' y='1208' width='916' height='220' rx='30' fill='#ffffff' opacity='0.94'/>
+  <rect x='190' y='1260' width='340' height='18' rx='9' fill='#b5c5ff' opacity='0.45'/>
+  <rect x='190' y='1300' width='700' height='16' rx='8' fill='#d4e2ff' opacity='0.28'/>
+  <rect x='190' y='1338' width='640' height='16' rx='8' fill='#d4e2ff' opacity='0.2'/>
+  <rect x='190' y='1376' width='560' height='16' rx='8' fill='#d4e2ff' opacity='0.16'/>
+</svg>

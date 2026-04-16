@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}LittleBooky{% endblock %}
+{% block content %}
+<section class="hero-section premium-hero-clean">
+  <div class="container hero-grid hero-grid-clean">
+    <div class="hero-copy">
+      <span class="eyebrow">personalized storybooks</span>
+      <h1>Create an elegant storybook where your child becomes the main cartoon character in a longer, more meaningful adventure.</h1>
+      <p>Upload one child photo, choose a theme and page count, and generate a storybook with better flow, stronger character consistency, and a more elegant interface.</p>
+      <div class="hero-actions">
+        {% if current_user %}
+          <a href="{{ url_for('create_story') }}" class="btn btn-primary">Create Storybook</a>
+          <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Open Dashboard</a>
+        {% else %}
+          <a href="{{ url_for('register') }}" class="btn btn-primary">Get Started</a>
+          <a href="{{ url_for('login') }}" class="btn btn-secondary">Login</a>
+        {% endif %}
+      </div>
+      <div class="trust-strip clean-strip">
+        <span>6–20 pages</span>
+        <span>Better storyline</span>
+        <span>Elegant UI</span>
+      </div>
+    </div>
+
+    <div class="hero-visual panel glass-panel hero-visual-clean">
+      <div class="hero-book-card hero-book-card-clean">
+        <span class="small-badge">Featured Experience</span>
+        <h3>Designed to feel like a real product</h3>
+        <p>Cleaner sections, stronger typography, softer luxury colors, and story pages focused only on what matters.</p>
+        <div class="hero-stat-grid">
+          <div><strong>20</strong><span>max pages</span></div>
+          <div><strong>1</strong><span>continuous story</span></div>
+          <div><strong>∞</strong><span>memories</span></div>
+          <div><strong>100%</strong><span>cleaner UI</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section themes-section-clean">
+  <div class="container">
+    <div class="section-head center-head">
+      <span class="eyebrow">Themes</span>
+      <h2>Choose the story style</h2>
+    </div>
+    <div class="theme-grid">
+      {% for theme in theme_catalog %}
+        <article class="theme-card theme-card-clean">
+          <span class="small-badge">{{ theme.accent }}</span>
+          <h3>{{ theme.title }}</h3>
+          <p>{{ theme.tagline }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

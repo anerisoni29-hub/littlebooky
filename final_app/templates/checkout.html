@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container create-grid checkout-grid-clean">
+    <div class="panel checkout-panel clean-checkout-panel">
+      <span class="eyebrow">Checkout</span>
+      <h1>Order summary</h1>
+      <div class="price-card clean-price-card">
+        <h3>{{ book["cover_title"] }}</h3>
+        <p class="price-note">{{ checkout_summary.price_note }}</p>
+        <div class="price-line"><span>Pages</span><strong>{{ checkout_summary.page_count }}</strong></div>
+        <div class="price-line"><span>Book</span><strong>₹{{ checkout_summary.book_price }}</strong></div>
+        <div class="price-line"><span>Delivery</span><strong>₹{{ checkout_summary.delivery_price }}</strong></div>
+        <div class="price-line total"><span>Total</span><strong>₹{{ checkout_summary.total_price }}</strong></div>
+      </div>
+    </div>
+
+    <div class="panel clean-form-panel">
+      <h3>Customer details</h3>
+      <form method="post" class="form-grid">
+        <label>Customer name
+          <input type="text" name="customer_name" value="{{ user['full_name'] if user else '' }}" required>
+        </label>
+        <label>Customer email
+          <input type="email" name="customer_email" value="{{ user['email'] if user else '' }}" required>
+        </label>
+        <button class="btn btn-primary" type="submit">Place Order</button>
+      </form>
+
+      {% if existing_order %}
+        <div class="order-inline-status">
+          <strong>Status:</strong> {{ existing_order["status"] }}
+          <span>Tracking: {{ existing_order["tracking_code"] }}</span>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

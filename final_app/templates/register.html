@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<section class="auth-section">
+  <div class="auth-card">
+    <span class="eyebrow">Start creating</span>
+    <h1>Create account</h1>
+    <p>Save storybooks, revisit premium previews, and track orders in one place.</p>
+    <form method="post" class="form-grid">
+      <label>Full name
+        <input type="text" name="full_name" required>
+      </label>
+      <label>Email
+        <input type="email" name="email" required>
+      </label>
+      <label>Password
+        <input type="password" name="password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Create account</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

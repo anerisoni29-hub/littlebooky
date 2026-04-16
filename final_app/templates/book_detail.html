@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ story.cover_title }}{% endblock %}
+{% block content %}
+<section class="section book-reader-section book-reader-minimal">
+  <div class="container reader-shell-premium">
+    <div class="reader-title-wrap">
+      <h1>{{ story.cover_title }}</h1>
+    </div>
+
+    <div class="reader-nav-minimal">
+      <button class="btn btn-secondary" type="button" onclick="prevPage()">Previous</button>
+      <button class="btn btn-primary" type="button" onclick="nextPage()">Next</button>
+    </div>
+
+    <div id="flipbook" class="story-stage story-stage-premium">
+      {% for page in story.pages %}
+      <article class="page story-page-card premium-story-page {% if loop.index == 1 %}active{% endif %}" data-page-number="{{ page.page_number }}" data-page-title="{{ page.title }}">
+        <div class="story-page-media premium-story-media">
+          <img src="{{ url_for('static', filename=page.image_path) }}" alt="{{ page.title }}">
+        </div>
+        <div class="story-page-copy premium-story-copy">
+          <h2>{{ page.title }}</h2>
+          <p>{{ page.text }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
